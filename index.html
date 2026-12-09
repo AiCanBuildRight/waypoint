@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Waypoint: free maps & directions</title>
+<meta name="description" content="Free maps, search and turn-by-turn directions. No account, no ads. Built by AI.">
+<meta name="theme-color" content="#0d7c66">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/icon-192.png">
+<link rel="stylesheet" href="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.css">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<div id="map"></div>
+
+<div id="top">
+  <form id="searchbar" autocomplete="off">
+    <span class="logo" aria-hidden="true">◆</span>
+    <input id="q" type="search" placeholder="Search places and addresses" aria-label="Search">
+    <button type="button" id="clear" aria-label="Clear" hidden>✕</button>
+  </form>
+  <ul id="results" hidden></ul>
+</div>
+
+<div id="nav" hidden>
+  <div class="arrow" id="navArrow">↑</div>
+  <div class="navtext"><b id="navDist"></b><span id="navStreet"></span></div>
+</div>
+
+<div id="fabs">
+  <button id="locate" class="fab" aria-label="My location">◎</button>
+</div>
+
+<section id="sheet" class="sheet" hidden>
+  <div class="grip"></div>
+  <div id="sheetBody"></div>
+</section>
+
+<nav id="tabs">
+  <button data-tab="explore" class="on">◆<span>Explore</span></button>
+  <button data-tab="saved">★<span>Saved</span></button>
+</nav>
+
+<script src="https://unpkg.com/maplibre-gl@4.7.1/dist/maplibre-gl.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
