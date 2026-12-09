@@ -180,8 +180,10 @@ async function directions() {
   state.from = from; await route();
 }
 async function route() {
-  const p = state.place, from = state.from;
-  openSheet(`<h2>Directions</h2><p class="sub">Finding the best route…</p>`);
+  const p = state.place, from = state.from, sum = body.querySelector(".summary b");
+  if (state.routes.length && sum) { // switching mode: keep the panel, show it's working
+    sum.textContent = "…"; body.querySelectorAll(".mode").forEach(b => b.classList.toggle("on", b.dataset.m === state.mode));
+  } else openSheet(`<h2>Directions</h2><p class="sub">Finding the best route…</p>`);
   const url = `https://routing.openstreetmap.de/${ROUTERS[state.mode]}/route/v1/driving/${from[0]},${from[1]};${p.lon},${p.lat}?overview=full&geometries=geojson&steps=true&alternatives=true`;
   try {
     const d = await getJSON(url);
